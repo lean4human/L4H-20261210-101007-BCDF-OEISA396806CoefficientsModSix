@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $A(x)\\in\\mathbb Q[[x]]$ be the unique formal power series with $A(0)=0$ satisfying",
+      "id": "rational-series",
+      "lean_fragment": "∀ A : PowerSeries ℚ, PowerSeries.constantCoeff A = 0 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here $A^{\\circ 0}(x)=x$ and $A^{\\circ(k+1)}(x)=A\\bigl(A^{\\circ k}(x)\\bigr)$.",
+      "id": "compositional-iteration",
+      "lean_fragment": "  | 0 => PowerSeries.X\n  | k + 1 => A.subst (A396806.iterate A k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$A(x)=x\\exp\\bigl(A^{\\circ 6}(x)\\bigr).$$",
+      "id": "fixed-point",
+      "lean_fragment": "A = PowerSeries.X * (PowerSeries.exp ℚ).subst (A396806.iterate A 6) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $A(x)=\\sum_{n\\ge 1}a(n)x^n/n!$, so $a(n)=n![x^n]A(x)$.",
+      "id": "factorial-normalization",
+      "lean_fragment": "∃ a : ℕ, (n.factorial : ℚ) * PowerSeries.coeff n A = (a : ℚ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that for every integer $n\\ge 1$, the coefficient $a(n)$ is a natural number and",
+      "id": "positive-indices",
+      "lean_fragment": "∀ n : ℕ, 1 ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$a(n)\\equiv n\\pmod{6}.$$",
+      "id": "modulo-six",
+      "lean_fragment": "∃ a : ℕ, (n.factorial : ℚ) * PowerSeries.coeff n A = (a : ℚ) ∧ Nat.ModEq 6 a n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e0d87c1c824fc89e6cb2fa5f98ce0107893e3dab",
+  "reading": {
+    "en": {
+      "contribution": "The target makes the zero-constant rational fixed-point equation and factorial normalization explicit. It asks for a natural coefficient witness with the prescribed residue at each positive degree.",
+      "credit": "Paul D. Hanna posed the conjecture in OEIS A396806. TrureTuring’s fixed result and its formal fixed-point identification supply the later Lean solution.",
+      "motivation": "Hanna asks whether the exponential generating function defined by sixfold self-composition has the same residue as the degree at every positive index.",
+      "statement": "Let $A(x)\\in\\mathbb Q[[x]]$ be the unique formal power series with $A(0)=0$ satisfying\n$$A(x)=x\\exp\\bigl(A^{\\circ 6}(x)\\bigr).$$\nHere $A^{\\circ 0}(x)=x$ and $A^{\\circ(k+1)}(x)=A\\bigl(A^{\\circ k}(x)\\bigr)$. Write $A(x)=\\sum_{n\\ge 1}a(n)x^n/n!$, so $a(n)=n![x^n]A(x)$. Prove that for every integer $n\\ge 1$, the coefficient $a(n)$ is a natural number and\n$$a(n)\\equiv n\\pmod{6}.$$",
+      "title": "OEIS A396806 coefficient congruence modulo 6"
+    },
+    "zh": {
+      "contribution": "形式化明确写出有理形式幂级数的零常数项与不动点方程，并要求每个正次数都有满足同余的自然数系数见证。",
+      "credit": "原猜想由 Paul D. Hanna 在 OEIS A396806 提出。TrureTuring 的固定声明给出同余证明，并以不动点存在唯一性连接原数列。",
+      "motivation": "Hanna 询问，由六次复合迭代给出的指数生成函数，其阶乘归一化系数是否在每个正下标都与下标模六同余。",
+      "statement": "设 $A(x)\\in\\mathbb Q[[x]]$ 是满足 $A(0)=0$ 及下式的唯一形式幂级数。\n$$A(x)=x\\exp\\bigl(A^{\\circ 6}(x)\\bigr).$$\n这里 $A^{\\circ 0}(x)=x$，且 $A^{\\circ(k+1)}(x)=A\\bigl(A^{\\circ k}(x)\\bigr)$。记 $A(x)=\\sum_{n\\ge 1}a(n)x^n/n!$，即 $a(n)=n![x^n]A(x)$。证明对每个整数 $n\\ge 1$，系数 $a(n)$ 是自然数，且\n$$a(n)\\equiv n\\pmod{6}.$$",
+      "title": "OEIS A396806 的系数模 6 同余猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-101007-BCDF-OEISA396806CoefficientsModSix",
+  "review_scope": {
+    "boundary_cases": "Degree zero is the prescribed constant term. The conclusion starts at degree one, with a(1) = 1 as in the source example. At degree six the modulus first gives residue zero.",
+    "correspondence": {
+      "conclusion": "The rational normalized coefficient is the image of a natural number a, and a has the same remainder as n modulo six.",
+      "correspondence": "For n starting at one, the source block is the sequence of remainders of n modulo six. A_equation and fixed_unique identify the series, and eCoeff_encode identifies its EGF coefficients.",
+      "definitions": "The source uses the sixth compositional iterate of a zero-constant series and exponential generating coefficients. Lean uses iterative substitution and multiplies the ordinary coefficient by n factorial.",
+      "hypotheses": "The series ranges over rational formal power series satisfying the zero-constant and sixth-iterate fixed-point equations. The degree is a natural number with 1 ≤ n.",
+      "reviewer": "site-review-eoAGvA3LOK5Yppx77jPmg5fQrXkx1qyNEy3ljBHhfj4",
+      "scope": "The target is the third COMMENTS conjecture of A396806. The parity and modulo-three conjectures are two separate source clauses, both consequences of this target.",
+      "source_statement": "OEIS A396806 COMMENTS item 3 gives the repeating residue block starting at n = 1. FORMULA opens by defining the EGF and iteration convention, and equation (1.b) supplies the fixed point."
+    },
+    "dependencies": "The frozen target uses Mathlib for formal exponential, substitution and natural congruence. The proof adapter cites the pinned fixed-point, normalized coefficient and congruence declarations.",
+    "domains": "The coefficients of the formal series lie in ℚ. Iteration counts, positive indices and normalized coefficient witnesses lie in ℕ.",
+    "nonvacuity": "The pinned A_equation at k = 6 exhibits a zero-constant rational solution of the equation. The pinned fixed_unique identifies all candidates with that solution.",
+    "preparer": "site-publication-e0d87c1c824fc89e6cb2fa5f98ce0107893e3dab",
+    "reviewer": "site-review-eoAGvA3LOK5Yppx77jPmg5fQrXkx1qyNEy3ljBHhfj4",
+    "source_sha256": "97899f5e2f7e58ae258a159a941de6a5e37ec6eff9c3d7e61efa5be659a89547",
+    "target_digest": "a6bdb5b1a4d430be1b4b260e00c163b7b8bad1615947d34af9967144a6e7555e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "COMMENTS, third conjecture (“Conjecture: a(n) == [1,2,3,4,5,0] repeating (mod 6) for n >= 1.”). The FORMULA opening sentence defines the EGF and the iteration convention, and (1.b) gives the defining equation.",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna posed the conjecture in OEIS A396806. TrureTuring proved the congruence for every positive index in IterateExponentialModSix.result. IterateExponentialParity.A_equation and fixed_unique identify its sequence with the OEIS formal solution.",
+    "revision": "e0d87c1c824fc89e6cb2fa5f98ce0107893e3dab",
+    "sha256": "97899f5e2f7e58ae258a159a941de6a5e37ec6eff9c3d7e61efa5be659a89547"
+  },
+  "source_digest": "97899f5e2f7e58ae258a159a941de6a5e37ec6eff9c3d7e61efa5be659a89547",
+  "sources": {
+    "README.md": {
+      "sha256": "97899f5e2f7e58ae258a159a941de6a5e37ec6eff9c3d7e61efa5be659a89547"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Nat.ModEq\nimport Mathlib.RingTheory.PowerSeries.Exp\nimport Mathlib.RingTheory.PowerSeries.Substitution\n\n/-- Compositional iteration with the identity series at iteration zero. -/\nnoncomputable def A396806.iterate (A : PowerSeries ℚ) : ℕ → PowerSeries ℚ\n  | 0 => PowerSeries.X\n  | k + 1 => A.subst (A396806.iterate A k)\n\n/-- The factorial-normalized coefficients of the A396806 series are congruent to their positive indices modulo six. -/\ndef wishpool_target_prop : Prop :=\n  ∀ A : PowerSeries ℚ, PowerSeries.constantCoeff A = 0 →\n    A = PowerSeries.X * (PowerSeries.exp ℚ).subst (A396806.iterate A 6) →\n    ∀ n : ℕ, 1 ≤ n →\n      ∃ a : ℕ, (n.factorial : ℚ) * PowerSeries.coeff n A = (a : ℚ) ∧ Nat.ModEq 6 a n\n",
+    "state": "preparing",
+    "target_digest": "a6bdb5b1a4d430be1b4b260e00c163b7b8bad1615947d34af9967144a6e7555e"
+  },
+  "target_id": "proposition"
+}
