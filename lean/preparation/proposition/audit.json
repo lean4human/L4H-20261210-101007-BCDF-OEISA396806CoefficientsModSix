@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The source expansion starts in degree one. Degree zero is fixed to zero in the series hypothesis and lies outside the congruence quantifier.",
+      "clause": "rational-series",
+      "conclusion": "For every series that meets the two stated conditions, the target gives the claimed coefficients at all positive degrees.",
+      "definitions": "PowerSeries ℚ is the ring of formal series with rational coefficients, and constantCoeff evaluates its degree-zero term.",
+      "dependencies": "The coefficient ring and the zero-constant hypothesis use Mathlib power series. Existence and uniqueness are witnessed by the fixed upstream declarations.",
+      "hypotheses": "The clause requires exactly zero for the constant coefficient. The next implication in the target requires the defining fixed-point equation.",
+      "nonvacuity": "A_equation at k = 6 supplies a rational series that meets both conditions, and fixed_unique identifies any such series with it.",
+      "quantifiers": "Lean ranges over all rational formal series before applying the zero-constant and fixed-point hypotheses. This describes the unique series named in the manuscript.",
+      "scope_and_credit": "The coefficient domain and constant term describe Hanna’s A396806 series. The fixed-point existence and uniqueness witnesses come from TrureTuring.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero-count branch returns x. The first successor composes A with x and recovers A, and the same recursion continues through count six.",
+      "clause": "compositional-iteration",
+      "conclusion": "Substituting the sixth iterate into the formal exponential gives the operation denoted by Hanna’s A^6 in equation (1.b).",
+      "definitions": "PowerSeries.X is the identity for substitution, and A.subst applied to the previous iterate puts A outside that iterate.",
+      "dependencies": "The recursion uses Mathlib PowerSeries.X and PowerSeries.subst. The fixed upstream A_equation expresses the corresponding compositional equation with iterateComp.",
+      "hypotheses": "A has zero constant coefficient and the identity series also has zero constant coefficient. These conditions give zero constant term at each composition stage.",
+      "nonvacuity": "The recursive definition applies to the actual zero-constant series supplied by A_equation at count six.",
+      "quantifiers": "The recursion defines the iterate at every natural-number count k. The fixed-point equation uses precisely the value at six.",
+      "scope_and_credit": "The recursion unpacks the iteration convention from the opening sentence of the FORMULA section of A396806. The congruence uses the single count six.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The factor x gives degree-zero coefficient zero. The substituted exponential has constant term one, so the coefficient of x is one.",
+      "clause": "fixed-point",
+      "conclusion": "The coefficients in the conclusion belong to the series determined by the displayed fixed-point equation, as in the OEIS entry.",
+      "definitions": "PowerSeries.exp ℚ is the formal exponential in the rational coefficient ring. Its substitution argument is the sixth iterate and the external factor is PowerSeries.X.",
+      "dependencies": "Mathlib supplies the formal exponential, the variable series and substitution. The fixed TrureTuring existence and uniqueness declarations establish the intended series correspondence.",
+      "hypotheses": "The fixed-point equation is combined with A having zero constant term, which ensures the argument to formal exponential substitution has zero constant term.",
+      "nonvacuity": "A_equation supplies a series with this equation and zero constant term. The fixed_unique statement lets the implication cover any such series.",
+      "quantifiers": "The target introduces an arbitrary candidate series and treats the displayed equation as a hypothesis on that series before ranging over n.",
+      "scope_and_credit": "The exact right-hand side comes from Hanna’s A396806 FORMULA (1.b). TrureTuring supplies the fixed-point identification used in the proof adapter.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The expansion starts at n = 1 and the factorial there is one. The zero constant term accounts for the omitted degree-zero term.",
+      "clause": "factorial-normalization",
+      "conclusion": "The target exhibits the natural value of the normalized coefficient and uses that same value as the left operand of the congruence.",
+      "definitions": "PowerSeries.coeff n A extracts the ordinary coefficient of x^n. Multiplication by the rational cast of n.factorial gives the exponential generating function coefficient.",
+      "dependencies": "The fixed upstream AK definition and eCoeff_encode supply the coefficient bridge used in the adapter. The target extracts coefficients using Mathlib.",
+      "hypotheses": "The rational coefficient ring makes the factorial normalization well-defined. Integrality of the normalized coefficient occurs in the conclusion as existence of a natural witness.",
+      "nonvacuity": "The canonical series AK 6 encodes the natural sequence aK 6 over the rationals. Its normalized coefficient is identified by eCoeff_encode.",
+      "quantifiers": "For each positive natural index n the existentially bound natural a is allowed to depend on n. Its rational image equals the corresponding normalized coefficient.",
+      "scope_and_credit": "The factorial convention is explicit in the source EGF. Hanna supplies the sequence, and TrureTuring supplies its natural coefficient witness in the formal proof.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Degree one occurs in the statement and starts with residue one. Degree zero falls outside the positive-index assertion.",
+      "clause": "positive-indices",
+      "conclusion": "The coefficient witness and remainder equality follow for each n satisfying that bound, which gives every position of the repeating sequence.",
+      "definitions": "The binder n denotes degree in the EGF and in PowerSeries.coeff. The order comparison is on the natural numbers.",
+      "dependencies": "Lean needs the standard natural order and the exact positive-index hypothesis of IterateExponentialModSix.result.",
+      "hypotheses": "The lower bound is a hypothesis on the universally quantified index. The OEIS comment imposes this same single bound.",
+      "nonvacuity": "The admissible domain includes n = 1 and all its natural successors. The canonical series supplies coefficients at each of these degrees.",
+      "quantifiers": "Natural indices satisfying 1 ≤ n are precisely the integers described as n ≥ 1 in both translations and the source comment.",
+      "scope_and_credit": "The lower bound is taken from the third COMMENTS conjecture in A396806. The formal result has the same unbounded range.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At index one the residue is one. At positive multiples of six the index residue is zero, matching the last component of the repeating block.",
+      "clause": "modulo-six",
+      "conclusion": "From n = 1 onwards the residues of n modulo six are 1, 2, 3, 4, 5, 0 in order. The target proves that the normalized coefficients have that entire pattern.",
+      "definitions": "Nat.ModEq 6 a n equates the remainders of the normalized natural coefficient and its index on division by six.",
+      "dependencies": "The fixed module’s result supplies Nat.ModEq 6 (aK 6 n) n. The fixed-point and coefficient bridges transfer it to the frozen target.",
+      "hypotheses": "The zero-constant fixed-point hypotheses select the sequence, and the only index restriction is 1 ≤ n.",
+      "nonvacuity": "TrureTuring supplies the witness aK 6 n for the canonical series. The source’s degree-one example is consistent with the first residue.",
+      "quantifiers": "The assertion is a positive universal claim over all n ≥ 1, with the residue condition imposed on the witness for that same n.",
+      "scope_and_credit": "Hanna posed the third COMMENTS conjecture. TrureTuring’s pinned theorem proves that positive assertion, which entails the two separately stated weaker conjectures.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "22bfccd345cd2bf7e88e98addf1017d84421712adef101f0e45533bb16a007aa",
+  "repository": "lean4human/L4H-20261210-101007-BCDF-OEISA396806CoefficientsModSix",
+  "reviewer_operation": "site-review-eoAGvA3LOK5Yppx77jPmg5fQrXkx1qyNEy3ljBHhfj4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README states the rational zero-constant fixed point, defines zero and successor composition, gives the factorial normalization, and asks for every positive degree to satisfy the modulo-six pattern. Each obligation is anchored below in README.md and Target.lean. A396806 FORMULA opening and (1.b) define precisely this series, and COMMENTS item 3 supplies the whole residue claim. The parity and modulo-three comments are separately stated consequences. Hanna is credited for the original question and TrureTuring for the fixed formal solution.",
+  "source_digest": "97899f5e2f7e58ae258a159a941de6a5e37ec6eff9c3d7e61efa5be659a89547",
+  "target_id": "proposition"
+}

@@ -24,6 +24,30 @@
           "value": "猜想给出整列系数的模 $6$ 余数，其周期为 $1,2,3,4,5,0$。它蕴含同一条目中的模 $3$ 和奇偶性猜想。"
         }
       },
+      "review": {
+        "boundary_cases": "Degree zero is the prescribed constant term. The conclusion starts at degree one, with a(1) = 1 as in the source example. At degree six the modulus first gives residue zero.",
+        "correspondence": {
+          "conclusion": "The rational normalized coefficient is the image of a natural number a, and a has the same remainder as n modulo six.",
+          "correspondence": "For n starting at one, the source block is the sequence of remainders of n modulo six. A_equation and fixed_unique identify the series, and eCoeff_encode identifies its EGF coefficients.",
+          "definitions": "The source uses the sixth compositional iterate of a zero-constant series and exponential generating coefficients. Lean uses iterative substitution and multiplies the ordinary coefficient by n factorial.",
+          "hypotheses": "The series ranges over rational formal power series satisfying the zero-constant and sixth-iterate fixed-point equations. The degree is a natural number with 1 ≤ n.",
+          "reviewer": "site-review-eoAGvA3LOK5Yppx77jPmg5fQrXkx1qyNEy3ljBHhfj4",
+          "scope": "The target is the third COMMENTS conjecture of A396806. The parity and modulo-three conjectures are two separate source clauses, both consequences of this target.",
+          "source_statement": "OEIS A396806 COMMENTS item 3 gives the repeating residue block starting at n = 1. FORMULA opens by defining the EGF and iteration convention, and equation (1.b) supplies the fixed point."
+        },
+        "dependencies": "The frozen target uses Mathlib for formal exponential, substitution and natural congruence. The proof adapter cites the pinned fixed-point, normalized coefficient and congruence declarations.",
+        "domains": "The coefficients of the formal series lie in ℚ. Iteration counts, positive indices and normalized coefficient witnesses lie in ℕ.",
+        "evidence": {
+          "audit_sha256": "a8041a3953a38ec40b800eb40f233677528dce5b44e4b2a92cf24cc36b43e9f5",
+          "owner_pull_request": 1,
+          "proposal_sha256": "22bfccd345cd2bf7e88e98addf1017d84421712adef101f0e45533bb16a007aa"
+        },
+        "nonvacuity": "The pinned A_equation at k = 6 exhibits a zero-constant rational solution of the equation. The pinned fixed_unique identifies all candidates with that solution.",
+        "preparer": "site-publication-e0d87c1c824fc89e6cb2fa5f98ce0107893e3dab",
+        "reviewer": "site-review-eoAGvA3LOK5Yppx77jPmg5fQrXkx1qyNEy3ljBHhfj4",
+        "source_sha256": "97899f5e2f7e58ae258a159a941de6a5e37ec6eff9c3d7e61efa5be659a89547",
+        "target_digest": "a6bdb5b1a4d430be1b4b260e00c163b7b8bad1615947d34af9967144a6e7555e"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "e0d87c1c824fc89e6cb2fa5f98ce0107893e3dab",
         "sha256": "97899f5e2f7e58ae258a159a941de6a5e37ec6eff9c3d7e61efa5be659a89547"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "a6bdb5b1a4d430be1b4b260e00c163b7b8bad1615947d34af9967144a6e7555e"
     }
   }
